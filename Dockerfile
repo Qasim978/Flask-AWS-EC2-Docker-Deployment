@@ -1,13 +1,20 @@
-#Pull lighweight python image from DockerHub
+# Use lightwright python image
 FROM python:3.10-slim
 
-#Setup working directory
+# Set working directory
 WORKDIR /app
 
-COPY . .
+# Copy dependency file
+COPY requirements.txt .
 
-RUN pip install -r requirements.txt
+# Install python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
 
+# Copy application files
+COPY app.py .
+
+# Expose Flask port
 EXPOSE 8000
 
-CMD ["python","app.py"]
+#Start Flask application
+CMD ["python", "app.py"]
